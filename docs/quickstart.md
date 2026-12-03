@@ -19,7 +19,18 @@ PYTHONPATH=/path/to/cdad-tools/src python3 -m cdad_tools.cli --help
 
 ## 2. Initialize
 
-Inside your project:
+Run the remaining commands from the root of the project that will use CDAD.
+`cdad init` creates the CDAD layout. The source files and tests come from
+your project.
+
+The commands below use a Python project with `src/auth/magic_link.py` and
+`tests/test_magic_link.py`. Before starting, check that your context file
+exists and that your verification command discovers at least one test. For
+a different project, adapt the goal and packet to your task, use an existing
+path for `--context`, and replace the example verification command and
+progress file paths with your own.
+
+Initialize the layout:
 
 ```bash
 cdad init
@@ -66,7 +77,7 @@ cdad goal validate --report
 
 ## 4. Write And Validate Design
 
-Create `docs/specs/magic-link-design.md` with sections for objective, scope in, scope out, constraints, risks, verification, and approval boundaries.
+Create `docs/specs/magic-link-design.md` with sections for objective, scope in, scope out, constraints, risks, verification, and approval boundaries. The [example design](start-now-guide.md#step-3-write-a-design) provides a starting point.
 
 Then:
 
@@ -108,8 +119,18 @@ cdad validate --strict-paths --report
 ```bash
 cdad next --heuristic dependency-first
 cdad context AUTH-ML-01 --budget 12000
-cdad verification
 cdad verify AUTH-ML-01
+```
+
+Use `cdad verification` to inspect commands CDAD can detect from project
+configuration. The packet verification above runs the command supplied with
+`--verify`.
+
+Check `agent/verification/AUTH-ML-01-verification.md` for the test result
+and the number of tests run. Record passed progress after the tests run
+and pass:
+
+```bash
 cdad progress add AUTH-ML-01 \
   --goal "Magic link request handling" \
   --file src/auth/magic_link.py \
